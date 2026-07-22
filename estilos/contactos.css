@@ -1,0 +1,133 @@
+:root {
+    --bg-principal: #f8fafc;
+    --bg-header: #1e293b;
+    --bg-tarjeta: #ffffff;
+    --texto-principal: #0f172a;
+    --texto-secundario: #475569;
+    --acento-oro: #e2b007;
+    --acento-oro-hover: #cc9e06;
+    --borde-sutil: #e2e8f0;
+}
+
+body.dark-mode {
+    --bg-principal: #0f172a;
+    --bg-header: #020617;
+    --bg-tarjeta: #1e293b;
+    --texto-principal: #f8fafc;
+    --texto-secundario: #94a3b8;
+    --borde-sutil: #334155;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+body {
+    background: var(--bg-principal);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+header {
+    background: var(--bg-header);
+    color: white;
+    padding: 20px 8%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+header h1 span { color: var(--acento-oro); }
+
+.volver {
+    color: #000;
+    text-decoration: none;
+    background: var(--acento-oro);
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: bold;
+}
+
+main {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+    flex-grow: 1;
+}
+
+.contenedor-contacto {
+    display: flex;
+    gap: 40px;
+    background: var(--bg-tarjeta);
+    padding: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    border: 1px solid var(--borde-sutil);
+    transition: background 0.3s ease, border 0.3s ease;
+}
+
+.info-contacto {
+    flex: 1;
+}
+
+.info-contacto h2 {
+    margin-bottom: 20px;
+    color: var(--texto-principal);
+}
+
+.info-contacto p {
+    color: var(--texto-secundario);
+    margin-bottom: 20px;
+    line-height: 1.6;
+}
+
+.datos p {
+    margin-bottom: 10px;
+    font-size: 15px;
+    color: var(--texto-principal);
+}
+
+.formulario-contacto {
+    flex: 1;
+}
+
+.formulario-contacto input, .formulario-contacto textarea {
+    width: 100%;
+    padding: 15px;
+    margin-bottom: 15px;
+    border: 1px solid var(--borde-sutil);
+    border-radius: 8px;
+    background: var(--bg-principal);
+    color: var(--texto-principal);
+    font-size: 15px;
+}
+
+.boton-enviar {
+    width: 100%;
+    padding: 15px;
+    background: var(--acento-oro);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.boton-enviar:hover {
+    background: var(--acento-oro-hover);
+}
+
+
+@media (max-width: 768px) {
+    .contenedor-contacto {
+        flex-direction: column;
+    }
+}

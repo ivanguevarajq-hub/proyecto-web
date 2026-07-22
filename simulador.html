@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Cuotas</title>
+    <link rel="stylesheet" href="estilos/solicitud.css">
+</head>
+<body>
+    <header>
+        <h1>Prestamos<span>YA</span></h1>
+        <div style="display: flex; align-items: center;">
+            <a href="panel.html" class="volver">← Volver al Panel</a>
+            <button id="btnModoOscuro" style="cursor: pointer; padding: 10px 15px; border-radius: 8px; border: none; font-weight: bold; margin-left: 15px;">
+                 Modo Oscuro
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="contenedor-simulador" style="max-width: 500px;">
+            <h2>Calculadora de Cuotas</h2>
+            <p>Proyecta tus pagos sin compromiso.</p>
+
+            <form id="formCalculadoraRapida">
+                <div class="grupo-input" style="margin-bottom: 20px;">
+                    <label for="montoSim">Monto (S/):</label>
+                    <input type="number" id="montoSim" min="100" placeholder="Ej. 5000" required>
+                </div>
+                
+                <div class="grupo-input" style="margin-bottom: 20px;">
+                    <label for="tasaSim">Tipo de Préstamo (Tasa Mensual):</label>
+                    <select id="tasaSim" required style="width: 100%; padding: 12px; border: 1px solid var(--borde-sutil); border-radius: 8px; font-size: 15px; background: var(--bg-principal); color: var(--texto-principal);">
+                        <option value="1.8">Préstamo Personal (1.8%)</option>
+                        <option value="1.2">Crédito PYMES (1.2%)</option>
+                    </select>
+                </div>
+
+                <div class="grupo-input" style="margin-bottom: 20px;">
+                    <label for="mesesSim">Plazo (Meses):</label>
+                    <select id="mesesSim" required style="width: 100%; padding: 12px; border: 1px solid var(--borde-sutil); border-radius: 8px; font-size: 15px; background: var(--bg-principal); color: var(--texto-principal);">
+                        <option value="" disabled selected>Seleccione el plazo</option>
+                        <option value="6">6 meses</option>
+                        <option value="12">12 meses</option>
+                        <option value="24">24 meses</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="boton-calcular">Calcular</button>
+            </form>
+
+            <div id="resultadoSim" class="resultado-oculto" style="background: var(--bg-principal);
+             border-left: 4px solid var(--acento-oro); margin-top: 20px; display: none; padding: 20px; border-radius: 8px;">
+            </div>
+        </div>
+    </main>
+
+    <script src="comportamiento/modo.js"></script>
+    <script>
+        const formCalculadora = document.getElementById("formCalculadoraRapida");
+        
+        if (formCalculadora) {
+            formCalculadora.addEventListener("submit", function(e) {
+                e.preventDefault(); 
+                
+                let monto = parseFloat(document.getElementById("montoSim").value);
+                let tasa = parseFloat(document.getElementById("tasaSim").value) / 100;
+                let meses = parseInt(document.getElementById("mesesSim").value);
+
+                let interesTotal = monto * tasa * meses;
+                let totalDevolver = monto + interesTotal;
+                let cuota = totalDevolver / meses;
+
+                let divRes = document.getElementById("resultadoSim");
+                divRes.style.display = "block";
+                divRes.innerHTML = `
+                    <strong style="color: var(--texto-secundario); font-size: 16px;">Cuota Mensual Estimada:</strong> <br>
+                    <span style="font-size: 26px; color: #b8860b; font-weight: bold; display: block; margin: 10px 0;">S/ ${cuota.toFixed(2)}</span>
+                    <span style="color: var(--texto-secundario); font-size: 14px;">Total a devolver al finalizar: <strong>S/ ${totalDevolver.toFixed(2)}</strong></span>
+                `;
+            });
+        }
+    </script>
+</body>
+</html>

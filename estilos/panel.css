@@ -1,0 +1,124 @@
+:root {
+    --bg-principal: #f5f5f5;
+    --bg-header: #1e293b;
+    --bg-tarjeta: white;
+    --texto-principal: #000;
+    --texto-secundario: #1e293b;
+}
+
+body.dark-mode {
+    --bg-principal: #121212;
+    --bg-header: #0a1128;
+    --bg-tarjeta: #1e1e1e;
+    --texto-principal: #f5f5f5;
+    --texto-secundario: #ccc;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial;
+}
+
+body {
+    background: var(--bg-principal);
+    color: var(--texto-principal);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+header {
+    background: var(--bg-header);
+    color: white;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: background 0.3s ease;
+}
+
+header span {
+    color: gold;
+}
+
+.salir {
+    color: white;
+    text-decoration: none;
+    background: red;
+    padding: 10px 15px;
+    border-radius: 8px;
+}
+
+main {
+    padding: 40px;
+    flex-grow: 1;
+}
+
+main h2 {
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+.tarjetas {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.card {
+    width: 300px;
+    background: var(--bg-tarjeta);
+    color: var(--texto-principal);
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.2);
+    text-align: center;
+    transition: background 0.3s ease, color 0.3s ease;
+}
+
+.card h3 {
+    margin-bottom: 15px;
+    color: var(--texto-secundario);
+}
+
+.card p {
+    margin-bottom: 20px;
+}
+
+.card button {
+    padding: 10px 20px;
+    border: none;
+    background: gold;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+.pie-pagina {
+    background: var(--bg-header);
+    color: white;
+    text-align: center;
+    padding: 30px 0;
+    margin-top: auto;
+    transition: background 0.3s ease;
+}
+
+.pie-pagina p {
+    margin-bottom: 15px;
+}
+
+.redes-sociales a {
+    color: gold;
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.redes-sociales a:hover {
+    color: white;
+}

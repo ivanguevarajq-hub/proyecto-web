@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Solicitud</title>
+    <link rel="stylesheet" href="estilos/solicitud.css">
+</head>
+
+<body>
+    <header>
+        <h1>Prestamos<span>YA</span></h1>
+        <div style="display: flex; align-items: center;">
+            <a href="panel.html" class="volver">← Volver al Panel</a>
+            <button id="btnModoOscuro"
+                style="cursor: pointer; padding: 10px 15px; border-radius: 8px; border: none; font-weight: bold; margin-left: 15px;">
+                Modo Oscuro
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="contenedor-simulador">
+            <h2>Solicitud de Préstamo</h2>
+            <p>Completa los datos requeridos según nuestros términos de servicio.</p>
+
+            <form id="formSimulador" autocomplete="off">
+                <!-- Bloque 1: Identidad -->
+                <div class="seccion-formulario">
+                    <h3>1. Datos Personales</h3>
+                    <div class="grid-inputs">
+                        <div class="grupo-input">
+                            <label for="dni">Documento de Identidad (DNI):</label>
+                            <input type="text" id="dni" pattern="\d{8}" title="El DNI debe tener exactamente 8 dígitos"
+                                placeholder="Ej. 12345678" required>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="edad">Edad:</label>
+                            <input type="number" id="edad" min="18" max="90" placeholder="Debe ser mayor de 18"
+                                required>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="seccion-formulario">
+                    <h3>2. Datos Financieros</h3>
+                    <div class="grid-inputs">
+                        <div class="grupo-input">
+                            <label for="ingresos">Ingresos Mensuales Netos (S/):</label>
+                            <input type="number" id="ingresos" min="1025" placeholder="Sueldo Mínimo Vital o superior"
+                                required>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="cuenta">N° de Cuenta Bancaria (CCI):</label>
+                            <input type="text" id="cuenta" pattern="\d{20}" title="El CCI debe contener 20 números"
+                                placeholder="20 dígitos sin espacios" required>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Bloque 3: Condiciones del Préstamo -->
+                <div class="seccion-formulario">
+                    <h3>3. Detalles del Financiamiento</h3>
+                    <div class="grid-inputs">
+                        <div class="grupo-input">
+                            <label for="tipoPrestamo">Tipo de Servicio:</label>
+                            <select id="tipoPrestamo" required>
+                                <option value="" disabled selected>Seleccione...</option>
+                                <option value="personal">Préstamo Personal (Tasa 1.8%)</option>
+                                <option value="pymes">Crédito PYMES (Tasa 1.2%)</option>
+                            </select>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="monto">Monto a solicitar (S/):</label>
+                            <input type="number" id="monto" min="500" placeholder="Mínimo S/ 500" required>
+                        </div>
+                        <div class="grupo-input">
+                            <label for="meses">Plazo de pago:</label>
+                            <select id="meses" required>
+                                <option value="" disabled selected>Seleccione el plazo</option>
+                                <option value="6">6 meses</option>
+                                <option value="12">12 meses</option>
+                                <option value="24">24 meses</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grupo-input checkbox-terminos">
+                    <input type="checkbox" id="terminos" required>
+                    <label for="terminos">Declaro bajo juramento que la información ingresada es verdadera y cumplo con
+                        los requisitos exigidos.</label>
+                </div>
+
+                <button type="submit" class="boton-calcular">Evaluar Solicitud</button>
+            </form>
+
+            <div id="resultado" class="resultado-oculto">
+                <h3>Resultado de la Evaluación</h3>
+                <p id="textoResultado"></p>
+                <button id="btnConfirmar" class="boton-confirmar">Aceptar y Desembolsar</button>
+            </div>
+        </div>
+    </main>
+
+    <footer class="pie-pagina">
+        <p>Síguenos en nuestras redes sociales:</p>
+        <div class="redes-sociales">
+            <a href="https://www.facebook.com" target="_blank">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank">Instagram</a>
+            <a href="https://www.twitter.com" target="_blank">X (Twitter)</a>
+        </div>
+    </footer>
+
+    <script src="comportamiento/modo.js"></script>
+    <script src="comportamiento/solicitud.js"></script>
+</body>
+
+</html>

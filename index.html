@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistema de Préstamos Bancarios</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col font-sans bg-cover bg-center bg-no-repeat
+             bg-slate-900 text-white
+             dark:bg-[url('../imagen/imagen.jpeg')] dark:bg-slate-900 dark:bg-blend-overlay
+             transition-colors duration-300">
+
+    <header class="px-4 sm:px-6 md:px-24 py-6">
+        <div class="flex justify-between items-center">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold">
+                Prestamos<span class="text-yellow-600 dark:text-yellow-400">YA</span>
+            </h1>
+
+            <!-- Desktop nav -->
+            <nav class="hidden md:flex items-center gap-8 lg:gap-10">
+                <a href="servicios.html" class="text-white hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors font-medium">Servicios</a>
+                <a href="prestamos.html" class="text-white hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors font-medium">Préstamos</a>
+                <a href="contacto.html" class="text-white hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors font-medium">Contacto</a>
+
+                <button id="themeToggle" type="button" aria-label="Cambiar tema"
+                        class="ml-4 p-2 rounded-full border-2 border-yellow-600 dark:border-yellow-400
+                               text-white
+                               hover:bg-yellow-600 dark:hover:bg-yellow-400 hover:text-white dark:hover:text-black transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="iconPath" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+            </nav>
+
+            <!-- Mobile buttons -->
+            <div class="flex items-center gap-3 md:hidden">
+                <button id="themeToggleMobile" type="button" aria-label="Cambiar tema"
+                        class="p-2 rounded-full border-2 border-yellow-600 dark:border-yellow-400 text-white">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path id="iconPathMobile" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                    </svg>
+                </button>
+                <button id="menuBtn" type="button" aria-label="Abrir menú" aria-expanded="false"
+                        class="p-2 rounded-lg border-2 border-yellow-600 dark:border-yellow-400 text-white">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile nav -->
+        <nav id="mobileMenu" class="hidden md:hidden flex-col gap-4 mt-6 text-center">
+            <a href="servicios.html" class="text-white hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors font-medium py-2">Servicios</a>
+            <a href="prestamos.html" class="text-white hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors font-medium py-2">Préstamos</a>
+            <a href="contacto.html" class="text-white hover:text-yellow-600 dark:hover:text-yellow-400 transition-colors font-medium py-2">Contacto</a>
+        </nav>
+    </header>
+
+    <hr class="border-t-2 border-yellow-600 dark:border-yellow-400 w-full opacity-80">
+
+    <!-- AQUÍ ESTÁ EL CAMBIO PRINCIPAL: Se añadió bg-gray-100 dark:bg-transparent -->
+    <section class="flex-grow flex items-center px-4 sm:px-6 md:px-24 py-12 md:py-16 lg:py-0 bg-gray-100 dark:bg-transparent">
+        <div class="max-w-xl mx-auto md:mx-0 text-center md:text-left">
+            <h1 class="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold leading-tight text-slate-900 dark:text-white drop-shadow-lg">
+                Sistema de <span class="text-yellow-600 dark:text-yellow-400">Préstamos</span><br class="hidden sm:block">
+                Bancarios
+            </h1>
+            <p class="text-slate-800 dark:text-gray-300 my-6 text-base sm:text-lg md:text-xl leading-relaxed drop-shadow-md">
+                Plataforma moderna para gestionar préstamos bancarios,
+                simulaciones financieras y control de pagos de manera
+                rápida, segura y eficiente.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                <input type="button" value="Iniciar sesión" id="btnLogin"
+                       class="px-8 py-4 bg-yellow-600 dark:bg-yellow-400 text-white dark:text-black font-bold rounded-lg cursor-pointer hover:bg-yellow-700 dark:hover:bg-yellow-500 transition-colors w-full sm:w-auto text-center shadow-lg">
+                <input type="button" value="Mas Información" id="btnInfo"
+                       class="px-8 py-4 bg-transparent border-2 border-yellow-600 dark:border-yellow-400 text-slate-900 dark:text-white font-bold rounded-lg cursor-pointer hover:bg-yellow-600 dark:hover:bg-yellow-400 hover:text-white dark:hover:text-black transition-colors w-full sm:w-auto text-center shadow-lg">
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-slate-900 dark:bg-slate-800 text-white text-center py-8 mt-auto transition-colors duration-300">
+        <p class="mb-4 text-gray-300">Síguenos en nuestras redes sociales:</p>
+        <div class="flex justify-center gap-6 flex-wrap px-4">
+            <a href="https://www.facebook.com" target="_blank" class="text-yellow-700 dark:text-yellow-400 font-bold hover:text-gray-300 dark:hover:text-white transition-colors">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank" class="text-yellow-700 dark:text-yellow-400 font-bold hover:text-gray-300 dark:hover:text-white transition-colors">Instagram</a>
+            <a href="https://www.twitter.com" target="_blank" class="text-yellow-700 dark:text-yellow-400 font-bold hover:text-gray-300 dark:hover:text-white transition-colors">X (Twitter)</a>
+        </div>
+    </footer>
+
+    <script src="comportamiento/principal.js"></script>
+</body>
+</html>

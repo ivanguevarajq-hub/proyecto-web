@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mis Préstamos</title>
+    
+    <link rel="stylesheet" href="estilos/panel.css">
+</head>
+<body>
+    <header>
+        <h1>Prestamos<span>YA</span></h1>
+        <div style="display: flex; align-items: center;">
+            <a href="panel.html" class="salir" style="background: gold; color: black;">← Volver al Panel</a>
+            <button id="btnModoOscuro" style="cursor: pointer; padding: 10px 15px; border-radius: 8px; border: none; font-weight: bold; margin-left: 15px;">
+                 Modo Oscuro
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <h2>Estado de Cuenta</h2>
+        
+        <div id="contenedorDeudas" style="display: flex; justify-content: center; margin-top: 30px;">
+            <p id="mensajeVacio" style="font-size: 18px; color: var(--texto-secundario);">No tienes ningún préstamo activo en este momento.</p>
+        </div>
+    </main>
+
+    <script src="comportamiento/modo.js"></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            let correoActual = localStorage.getItem("usuarioCorreo");
+            
+            let prestamoActivo = localStorage.getItem(correoActual + "_prestamoActivo");
+
+            if (prestamoActivo === "true") {
+                let monto = parseFloat(localStorage.getItem(correoActual + "_prestamoMonto"));
+                let meses = parseInt(localStorage.getItem(correoActual + "_prestamoMeses"));
+                let tipo = localStorage.getItem(correoActual + "_prestamoTipo");
+
+                let tasaInteres = tipo.includes("PYMES") ? 0.012 : 0.018; 
+                let interesTotal = monto * tasaInteres * meses;
+                let montoTotal = monto + interesTotal;
+                let cuota = montoTotal / meses;
+
+                document.getElementById("mensajeVacio").style.display = "none";
+
+                document.getElementById("contenedorDeudas").innerHTML = `
+                    <div class="card" style="width: 400px; text-align: left; border-top: 5px solid gold;">
+                        <h3 style="text-align: center; color: var(--texto-principal);">💳 ${tipo}</h3>
+                        <hr style="margin: 15px 0; border: 0; border-top: 1px solid #ccc;">
+                        <p><strong>Estado:</strong> <span style="color: #198754; font-weight: bold;">Desembolsado</span></p>
+                        <p><strong>Deuda Total:</strong> S/ ${montoTotal.toFixed(2)}</p>
+                        <p><strong>Plazo Restante:</strong> ${meses} meses</p>
+                        <div style="background: var(--bg-principal); padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center;">
+                            <p style="margin: 0;">Próxima Cuota:</p>
+                            <h2 style="color: #b8860b; margin-top: 5px;">S/ ${cuota.toFixed(2)}</h2>
+                        </div>
+                    </div>
+                `;
+            }
+        });
+    </script>
+</body>
+</html>

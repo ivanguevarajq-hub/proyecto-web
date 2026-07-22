@@ -1,0 +1,110 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+    height:100vh;
+
+    background:
+    url("../imagen/imagen.jpeg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login{
+
+    width:400px;
+
+    background:rgba(0,0,0,0.7);
+
+    padding:40px;
+
+    border-radius:15px;
+
+    text-align:center;
+}
+
+.login h1{
+    color:white;
+    margin-bottom:10px;
+}
+
+.login h1 span{
+    color:gold;
+}
+
+.login h2{
+    color:white;
+    margin-bottom:30px;
+}
+
+.login input[type="text"],
+.login input[type="password"]{
+
+    width:100%;
+    padding:12px;
+
+    margin-bottom:20px;
+
+    border:none;
+
+    border-radius:8px;
+}
+
+.boton{
+
+    width:100%;
+    padding:12px;
+
+    border:none;
+
+    background:gold;
+
+    font-size:16px;
+
+    border-radius:8px;
+
+    cursor:pointer;
+}
+
+.boton:hover{
+    background:rgb(255, 196, 0);
+}
+
+.login p{
+    margin-top:20px;
+    color:white;
+}
+
+.login a{
+    color:gold;
+    text-decoration:none;
+}
+
+.volver{
+    position:absolute;
+    top:20px;
+    left:20px;
+
+    color:white;
+    text-decoration:none;
+
+    background:rgba(0,0,0,0.5);
+
+    padding:10px 15px;
+
+    border-radius:8px;
+}
+
+.volver:hover{
+    background:gold;
+    color:black;
+}

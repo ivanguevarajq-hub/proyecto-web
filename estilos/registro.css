@@ -1,0 +1,115 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial;
+}
+
+body{
+
+    height:100vh;
+
+    background:
+    url("../imagen/imagen.jpeg");
+
+    background-size:cover;
+    background-position:center;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.registro{
+
+    width:450px;
+
+    background:rgba(0,0,0,0.75);
+
+    padding:40px;
+
+    border-radius:15px;
+
+    text-align:center;
+}
+
+.registro h1{
+
+    color:white;
+
+    margin-bottom:30px;
+}
+
+.registro input[type="text"],
+.registro input[type="email"],
+.registro input[type="password"]{
+
+    width:100%;
+
+    padding:12px;
+
+    margin-bottom:20px;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:15px;
+}
+
+.boton{
+
+    width:100%;
+
+    padding:12px;
+
+    border:none;
+
+    border-radius:8px;
+
+    background:gold;
+
+    font-size:16px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+}
+
+.boton:hover{
+
+    background:rgb(255, 196, 0);
+}
+
+.registro p{
+
+    color:white;
+
+    margin-top:20px;
+}
+
+.registro a{
+
+    color:gold;
+
+    text-decoration:none;
+}
+.volver{
+    position:absolute;
+    top:20px;
+    left:20px;
+
+    color:white;
+    text-decoration:none;
+
+    background:rgba(0,0,0,0.5);
+
+    padding:10px 15px;
+
+    border-radius:8px;
+}
+
+.volver:hover{
+    background:gold;
+    color:black;
+}

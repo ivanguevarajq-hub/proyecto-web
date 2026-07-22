@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto</title>
+    <link rel="stylesheet" href="estilos/contactos.css">
+</head>
+<body>
+    <header>
+        <h1>Prestamos<span>YA</span></h1>
+        <div>
+            <a href="index.html" class="volver">← Volver</a>
+            <button id="btnModoOscuro" style="cursor: pointer; padding: 10px 15px; border-radius: 8px; border: none; font-weight: bold; margin-left: 15px;">
+                 Modo Oscuro
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <section class="contenedor-contacto">
+            <div class="info-contacto">
+                <h2>Comunícate con Nosotros</h2>
+                <p>Nuestro equipo de soporte está listo para resolver cualquier duda sobre nuestras tasas, procesos o problemas técnicos con la plataforma.</p>
+                
+                <div class="datos">
+                    <p><strong>📍 Sede Central:</strong> Av. Juan Pablo II, Trujillo, Perú</p>
+                    <p><strong>📧 Correo:</strong> soporte@prestamosya.com</p>
+                    <p><strong>📞 Teléfono:</strong> +51 992 816 213</p>
+                    <p><strong>🕒 Horario:</strong> Lunes a Viernes (8:00 AM - 6:00 PM)</p>
+                </div>
+            </div>
+
+            <div class="formulario-contacto">
+                <form id="formContacto">
+                    <input type="text" id="nombreContacto" placeholder="Nombre completo" required>
+                    <input type="email" id="correoContacto" placeholder="Correo electrónico" required>
+                    <textarea id="mensajeContacto" rows="5" placeholder="Escribe tu mensaje aquí..." required></textarea>
+                    <button type="submit" class="boton-enviar">Enviar Mensaje</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina" style="background: var(--bg-header); color: white; text-align: center; padding: 30px 0; margin-top: auto;">
+        <p style="margin-bottom: 15px;">Síguenos en nuestras redes sociales:</p>
+        <div class="redes-sociales">
+            <a href="https://www.facebook.com" target="_blank" style="color: gold; text-decoration: none; margin: 0 15px; font-weight: bold;">Facebook</a>
+            <a href="https://www.instagram.com" target="_blank" style="color: gold; text-decoration: none; margin: 0 15px; font-weight: bold;">Instagram</a>
+        </div>
+    </footer>
+
+    <script src="comportamiento/modo.js"></script>
+    <script>
+       
+        const formContacto = document.getElementById("formContacto");
+        if (formContacto) {
+            formContacto.addEventListener("submit", function(e) {
+                e.preventDefault();
+                alert("¡Mensaje enviado correctamente! Un asesor se comunicará contigo pronto.");
+                formContacto.reset(); 
+            });
+        }
+    </script>
+</body>
+</html>
